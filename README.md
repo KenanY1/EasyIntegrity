@@ -5,8 +5,6 @@ Es vergleicht die Prüfsumme der Datei mit der Prüfsumme von der Download-Seite
 
 ✅ Grüner Haken: Die Datei ist in Ordnung. ❌ Rotes Kreuz: Die Prüfsumme stimmt nicht.
 
-![Screenshot](screenshot.png)
-
 **Funktionen**
 
 - Dateien per Drag & Drop hineinziehen oder über einen Dialog auswählen
