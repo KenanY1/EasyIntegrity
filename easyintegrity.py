@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import os
+import re
 import shutil
 import string
 import subprocess
@@ -42,10 +43,13 @@ GPG_LOCATIONS = (
     "/opt/homebrew/bin/gpg",
     "/usr/local/bin/gpg",
     "/usr/local/MacGPG2/bin/gpg",
+    "/usr/local/MacGPG2/bin/gpg2",
+    "/usr/local/bin/gpg2",
     "/opt/local/bin/gpg",
     "/usr/bin/gpg",
 )
 SIGNATURE_EXTENSIONS = (".asc", ".sig", ".gpg")
+GPG_VERSION = re.compile(r"^gpg \((GnuPG[^)]*)\) (\d+)(\.\S+)")
 
 GREEN = QColor("#2e9e44")
 RED = QColor("#d93025")
@@ -120,8 +124,9 @@ def find_gpg():
         except (OSError, subprocess.SubprocessError):
             continue
         first_line = result.stdout.splitlines()[0] if result.stdout else ""
-        if result.returncode == 0 and first_line.startswith("gpg (GnuPG) 2"):
-            return candidate, first_line.replace("gpg (GnuPG) ", "GnuPG ")
+        match = GPG_VERSION.match(first_line)
+        if result.returncode == 0 and match and int(match.group(2)) >= 2:
+            return candidate, f"{match.group(1)} {match.group(2)}{match.group(3)}"
     return None, None
 
 
