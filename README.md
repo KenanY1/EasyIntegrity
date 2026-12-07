@@ -38,11 +38,13 @@ and verifies **GPG signatures**, so you can also confirm who published the file.
 Ready-to-use versions are available on the **[Releases page](https://github.com/KenanY1/EasyIntegrity/releases/latest)**.
 You don't need Python, just download and start. Only the signature tab needs [GnuPG](#installing-gnupg) to be installed.
 
+> **Currently only for macOS.** Ready-made Linux versions are planned for a future release.
+> Until then, Linux users can [build the app themselves](#linux-executable-with-a-menu-entry) or run it [from source](#quick-start-from-source).
+
 | System | File |
 |---|---|
 | macOS with Apple Silicon (M1, M2, M3 …) | `EasyIntegrity-macos-arm64.dmg` |
 | macOS with Intel processor | `EasyIntegrity-macos-x86_64.dmg` |
-| Linux (x86_64) | `EasyIntegrity-linux-x86_64.AppImage` |
 
 Each file comes with a `.sha256` file containing its checksum.
 
@@ -66,18 +68,10 @@ xattr -dr com.apple.quarantine /Applications/EasyIntegrity.app
 
 ### Linux
 
-1. Download `EasyIntegrity-linux-x86_64.AppImage`.
-2. Make it executable and start it:
-
-```bash
-chmod +x EasyIntegrity-linux-x86_64.AppImage
-./EasyIntegrity-linux-x86_64.AppImage
-```
-
-In most file managers you can also right-click the file → **Properties → Permissions → "Allow executing file as program"** and then start it with a double-click.
-
-The AppImage runs on most current distributions (Ubuntu 22.04 and newer, Debian 12, Fedora, Arch, openSUSE …) and needs no installation.
-If it doesn't start because FUSE is missing, run it with `./EasyIntegrity-linux-x86_64.AppImage --appimage-extract-and-run`.
+There is no ready-made Linux version yet, it will follow in a future release.
+Until then, build EasyIntegrity yourself on your Linux system as described in [Linux: executable with a menu entry](#linux-executable-with-a-menu-entry).
+This takes a few minutes and adds EasyIntegrity to your application menu.
+If you only want to try it, you can also run it [from source](#quick-start-from-source).
 
 ### Verifying your download
 
@@ -86,13 +80,9 @@ Compare the checksum of the downloaded file with the one in the matching `.sha25
 ```bash
 shasum -a 256 EasyIntegrity-macos-arm64.dmg        # macOS (Apple Silicon)
 shasum -a 256 EasyIntegrity-macos-x86_64.dmg       # macOS (Intel)
-sha256sum EasyIntegrity-linux-x86_64.AppImage      # Linux
 ```
 
 Once EasyIntegrity is installed, you can of course use it to check future versions yourself.
-
-> **ARM Linux (e.g. Raspberry Pi)?** There is no ready-made version for it yet. Run EasyIntegrity [from source](#quick-start-from-source)
-> or [build it yourself](#building-your-own-app).
 
 ---
 
