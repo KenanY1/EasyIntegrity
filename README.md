@@ -1,8 +1,7 @@
 # EasyIntegrity
 
-EasyIntegrity is a small desktop app that checks whether a downloaded file is intact and authentic.
-It compares the file's checksum with the one published on the download page (**MD5**, **SHA-1**, **SHA-256**)
-and verifies **GPG signatures**, so you can also confirm who published the file.
+EasyIntegrity is a small desktop app for lazy people who prefer simple drag and drop instead of typing simple commands in the terminal. It checks whether a downloaded file is intact and authentic by comparing its checksum with the one published on the download page (**MD5**, **SHA-1**, **SHA-256**) and verifying **GPG signatures**, so you can also confirm who published the file.
+
 
 ✅ Green check mark: the file is fine. ❌ Red cross: something is wrong.
 
