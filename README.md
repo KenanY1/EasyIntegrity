@@ -1,42 +1,47 @@
-# Prüfsummen-Checker
+# EasyChecksum
 
-Ein kleines Programm mit grafischer Oberfläche, das prüft, ob eine heruntergeladene Datei unverändert ist.
-Es vergleicht die Prüfsumme der Datei mit der Prüfsumme von der Download-Seite. Unterstützt werden **MD5**, **SHA-1** und **SHA-256**.
+🇬🇧 English | [🇩🇪 Deutsch](README.de.md)
 
-✅ Grüner Haken: Die Datei ist in Ordnung. ❌ Rotes Kreuz: Die Prüfsumme stimmt nicht.
+EasyChecksum is a small desktop app that checks whether a downloaded file is intact.
+It compares the file's checksum with the one published on the download page. **MD5**, **SHA-1** and **SHA-256** are supported.
 
-**Funktionen**
+✅ Green check mark: the file is fine. ❌ Red cross: the checksum does not match.
 
-- Dateien per Drag & Drop hineinziehen oder über einen Dialog auswählen
-- MD5, SHA-1 und SHA-256 zur Auswahl
-- Versteht auch die Ausgabe von `sha256sum`, `shasum` und `md5`
-- Große Dateien wie ISO-Images werden im Hintergrund mit Fortschrittsbalken berechnet
-- Läuft unter **Linux** und **macOS**
+![Screenshot](screenshot.png)
 
----
+**Features**
 
-## Inhalt
-
-1. [Schnellstart](#schnellstart)
-2. [Bedienung](#bedienung)
-3. [Eigene App bauen](#eigene-app-bauen)
-4. [Fehlerbehebung](#fehlerbehebung)
+- Drag & drop files into the window or pick them with a file dialog
+- Choose between MD5, SHA-1 and SHA-256
+- Also accepts the output of `sha256sum`, `shasum` and `md5` as input
+- Large files such as ISO images are hashed in the background, with a progress bar
+- Runs on **Linux** and **macOS**
+- Interface in **English** and **German**, chosen automatically from your system language
 
 ---
 
-## Schnellstart
+## Contents
 
-So startest du das Programm direkt aus dem Quellcode. Das dauert etwa zwei Minuten.
+1. [Quick start](#quick-start)
+2. [Usage](#usage)
+3. [Building your own app](#building-your-own-app)
+4. [Troubleshooting](#troubleshooting)
 
-### Voraussetzungen
+---
 
-- **Python 3.10 oder neuer** (prüfen mit `python3 --version`)
+## Quick start
+
+This runs the program straight from the source code. It takes about two minutes.
+
+### Requirements
+
+- **Python 3.10 or newer** (check with `python3 --version`)
 - **Git**
 
-> **macOS:** Das vorinstallierte `python3` von Apple ist meist nur Version 3.9. Damit läuft das Programm zwar, du bekommst aber nur eine ältere PySide6-Version.
-> Besser installierst du Python von [python.org](https://www.python.org/downloads/macos/). Das ist ein normaler Installer, Homebrew brauchst du nicht.
+> **macOS:** The `python3` that ships with macOS is usually only version 3.9. The app still runs with it, but you get an older version of PySide6.
+> It's better to install Python from [python.org](https://www.python.org/downloads/macos/). It's a regular installer, so you don't need Homebrew.
 
-### Installieren und starten
+### Install and run
 
 ```bash
 git clone https://github.com/KenanY1/Pruefsummen-checker.git
@@ -44,79 +49,85 @@ cd Pruefsummen-checker
 python3 -m venv venv
 source venv/bin/activate
 python -m pip install PySide6
-python pruefsummen_checker.py
+python easychecksum.py
 ```
 
-Die Befehle machen der Reihe nach Folgendes: Repo herunterladen, eine virtuelle Umgebung (`venv`) anlegen und aktivieren, die GUI-Bibliothek [PySide6](https://pypi.org/project/PySide6/) installieren und das Programm starten.
+In order, these commands download the repository, create and activate a virtual environment (`venv`), install the GUI library [PySide6](https://pypi.org/project/PySide6/) and start the app.
 
-### Später erneut starten
+### Running it again later
 
-Die virtuelle Umgebung musst du in jedem neuen Terminal wieder aktivieren:
+You have to activate the virtual environment again in every new terminal:
 
 ```bash
 cd Pruefsummen-checker
 source venv/bin/activate
-python pruefsummen_checker.py
+python easychecksum.py
 ```
 
-Du kannst auch gleich eine Datei mitgeben:
+You can also pass a file directly:
 
 ```bash
-python pruefsummen_checker.py ~/Downloads/datei.iso
+python easychecksum.py ~/Downloads/file.iso
 ```
 
-> **Arch Linux / CachyOS:** Statt der venv kannst du PySide6 auch über pacman installieren: `sudo pacman -S pyside6`.
-> Dann startest du ohne venv einfach mit `python3 pruefsummen_checker.py`.
+The interface uses your system language (German or English). To force a language, use `--lang`:
+
+```bash
+python easychecksum.py --lang en
+```
+
+> **Arch Linux / CachyOS:** Instead of using a venv, you can install PySide6 with pacman: `sudo pacman -S pyside6`.
+> Then start the app without a venv using `python3 easychecksum.py`.
 
 ---
 
-## Bedienung
+## Usage
 
-1. **Datei wählen.** Zieh die Datei in das gestrichelte Feld, klick auf das Feld oder auf „Durchsuchen …“, oder tipp den Pfad ein.
-2. **Verfahren wählen:** MD5, SHA-1 oder SHA-256. Nimm das Verfahren, das auf der Download-Seite angegeben ist.
-3. **Erwartete Prüfsumme einfügen,** zum Beispiel von der Download-Seite.
-4. **Prüfen** klicken oder Enter drücken.
+1. **Choose a file.** Drag it into the dashed area, click the area or **Browse …**, or type the path.
+2. **Choose the algorithm:** MD5, SHA-1 or SHA-256. Use the one named on the download page.
+3. **Paste the expected checksum** into the **Expected** field, for example from the download page.
+4. Click **Check** or press Enter.
 
-| Ergebnis | Bedeutung |
+| Result | Meaning |
 |---|---|
-| ✅ grüner Haken | Die Prüfsumme stimmt. Die Datei ist vollständig und unverändert. |
-| ❌ rotes Kreuz | Die Prüfsumme stimmt nicht, oder die Datei konnte nicht gelesen werden. Lade die Datei am besten neu herunter. |
+| ✅ green check mark | The checksum matches. The file is complete and unmodified. |
+| ❌ red cross | The checksum does not match, or the file could not be read. Download the file again. |
 
-Unter **„Berechnet“** steht die tatsächliche Prüfsumme der Datei. Mit **„Kopieren“** landet sie in der Zwischenablage.
-Lässt du das Feld „Erwartet“ leer, berechnet das Programm nur die Prüfsumme.
+The **Calculated** field shows the file's actual checksum, and **Copy** copies it to the clipboard.
+If you leave **Expected** empty, the app only calculates the checksum.
 
-### Akzeptierte Eingabeformate
+### Accepted input formats
 
-Groß- und Kleinschreibung spielt keine Rolle. Du kannst auch die Ausgabe gängiger Tools direkt einfügen:
+Upper and lower case don't matter. You can paste the output of common tools directly:
 
-| Format | Beispiel |
+| Format | Example |
 |---|---|
-| Nur die Prüfsumme | `e3b0c44298fc1c14...` |
-| `sha256sum` / `md5sum` / `shasum` | `e3b0c44298fc1c14...  datei.iso` |
-| `md5` / `shasum` im BSD-Stil (macOS) | `MD5 (datei.iso) = d41d8cd98f00b204...` |
+| Checksum only | `e3b0c44298fc1c14...` |
+| `sha256sum` / `md5sum` / `shasum` | `e3b0c44298fc1c14...  file.iso` |
+| `md5` / `shasum` in BSD style (macOS) | `MD5 (file.iso) = d41d8cd98f00b204...` |
 
-### Welches Verfahren passt?
+### Which algorithm is it?
 
-Das erkennst du an der Länge der Prüfsumme. Passt die Länge nicht zum gewählten Verfahren, zeigt das Programm einen Hinweis an.
+You can tell from the length of the checksum. If the length doesn't match the selected algorithm, the app shows a hint.
 
-| Verfahren | Länge (Hex-Zeichen) |
+| Algorithm | Length (hex characters) |
 |---|---|
 | MD5 | 32 |
 | SHA-1 | 40 |
 | SHA-256 | 64 |
 
-> **Hinweis zur Sicherheit:** MD5 und SHA-1 gelten als kryptografisch gebrochen. Gegen zufällige Übertragungsfehler schützen sie weiterhin, gegen gezielte Manipulation aber nicht. Nimm wenn möglich SHA-256.
-> Eine Prüfsumme zeigt nur, dass die Datei zur angegebenen Prüfsumme passt. Ob die Datei wirklich vom Herausgeber stammt, prüfst du mit einer **GPG-Signatur**, falls das Projekt eine anbietet.
+> **A note on security:** MD5 and SHA-1 are cryptographically broken. They still catch accidental transfer errors, but not deliberate tampering. Use SHA-256 whenever you can.
+> A checksum only shows that the file matches the published checksum. Whether the file really comes from the publisher is something you check with a **GPG signature**, if the project provides one.
 
 ---
 
-## Eigene App bauen
+## Building your own app
 
-Mit [PyInstaller](https://pyinstaller.org/) machst du aus dem Skript eine eigenständige App. Sie läuft danach ohne installiertes Python und ohne venv.
+[PyInstaller](https://pyinstaller.org/) turns the script into a standalone app that runs without Python or a venv.
 
-**Wichtig:** Du musst auf jedem System selbst bauen. Die macOS-App baust du auf einem Mac, die Linux-Version unter Linux.
+**Important:** You have to build on each system yourself. Build the macOS app on a Mac and the Linux version on Linux.
 
-### Vorbereitung (macOS und Linux)
+### Preparation (macOS and Linux)
 
 ```bash
 cd Pruefsummen-checker
@@ -125,51 +136,51 @@ source venv/bin/activate
 python -m pip install PySide6 pyinstaller
 ```
 
-> Rufe PyInstaller immer über **`python -m PyInstaller`** auf (großes P und I) und nicht nur über `pyinstaller`.
-> So wird sicher das Python aus der venv verwendet. Sonst fehlt PySide6 in der fertigen App, und sie stürzt beim Start ab.
+> Always run PyInstaller as **`python -m PyInstaller`** (capital P and I), not just `pyinstaller`.
+> That way it is guaranteed to use the Python from the venv. Otherwise PySide6 is missing from the finished app, and the app crashes on startup.
 
-### macOS: `.app` und `.dmg`
+### macOS: `.app` and `.dmg`
 
-**1. Die App bauen**
+**1. Build the app**
 
 ```bash
 python -m PyInstaller --noconfirm --clean --windowed \
   --name Pruefsummen-Checker \
   --osx-bundle-identifier de.pruefsummen-checker \
-  pruefsummen_checker.py
+  easychecksum.py
 ```
 
-Das Ergebnis ist `dist/Pruefsummen-Checker.app`.
+The result is `dist/Pruefsummen-Checker.app`.
 
-**2. Testen**
+**2. Test it**
 
 ```bash
 ./dist/Pruefsummen-Checker.app/Contents/MacOS/Pruefsummen-Checker
 ```
 
-Wenn sich das Fenster öffnet, funktioniert die App. Fehlermeldungen erscheinen hier im Terminal.
+If the window opens, the app works. Any error messages appear here in the terminal.
 
-**3. Installieren**
+**3. Install it**
 
 ```bash
 cp -R dist/Pruefsummen-Checker.app /Applications/
 ```
 
-**4. Optional: eine `.dmg` zum Weitergeben erstellen**
+**4. Optional: create a `.dmg` for sharing**
 
 ```bash
 mkdir dmg
 cp -R dist/Pruefsummen-Checker.app dmg/
-ln -s /Applications dmg/Programme
-hdiutil create -volname "Prüfsummen-Checker" -srcfolder dmg -ov -format UDZO Pruefsummen-Checker.dmg
+ln -s /Applications dmg/Applications
+hdiutil create -volname "Pruefsummen-Checker" -srcfolder dmg -ov -format UDZO Pruefsummen-Checker.dmg
 ```
 
-Die `.dmg` öffnest du per Doppelklick und ziehst die App auf „Programme“.
+Double-click the `.dmg` and drag the app onto „Applications“.
 
 <details>
-<summary><b>Optional: eigenes App-Icon (macOS)</b></summary>
+<summary><b>Optional: custom app icon (macOS)</b></summary>
 
-Leg ein `icon.png` mit 1024×1024 Pixeln in den Ordner und erzeuge daraus eine `.icns`. Die Werkzeuge `sips` und `iconutil` sind auf dem Mac schon vorhanden:
+Put an `icon.png` of 1024×1024 pixels into the folder and turn it into an `.icns` file. The tools `sips` and `iconutil` come with macOS:
 
 ```bash
 mkdir icon.iconset
@@ -180,32 +191,32 @@ done
 iconutil -c icns icon.iconset
 ```
 
-Dann gibst du beim Bauen in Schritt 1 zusätzlich `--icon icon.icns` an.
+Then add `--icon icon.icns` to the build command in step 1.
 </details>
 
-> **Gatekeeper:** Die App ist nicht bei Apple signiert. Auf dem Mac, auf dem du sie gebaut hast, startet sie normal.
-> Auf einem anderen Mac blockiert macOS sie beim ersten Start. Freigeben kannst du sie unter **Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“**
-> oder mit `xattr -dr com.apple.quarantine /Applications/Pruefsummen-Checker.app`.
+> **Gatekeeper:** The app is not signed by Apple. It starts normally on the Mac you built it on.
+> On any other Mac, macOS blocks it on first launch. You can allow it under **System Settings → Privacy & Security → "Open Anyway"**
+> or with `xattr -dr com.apple.quarantine /Applications/Pruefsummen-Checker.app`.
 
-### Linux: ausführbare Datei mit Menüeintrag
+### Linux: executable with a menu entry
 
-**1. Die App bauen**
+**1. Build the app**
 
 ```bash
 python -m PyInstaller --noconfirm --clean --windowed --onefile \
   --name Pruefsummen-Checker \
-  pruefsummen_checker.py
+  easychecksum.py
 ```
 
-Das Ergebnis ist eine einzelne Datei: `dist/Pruefsummen-Checker`.
+The result is a single file: `dist/Pruefsummen-Checker`.
 
-**2. Testen**
+**2. Test it**
 
 ```bash
 ./dist/Pruefsummen-Checker
 ```
 
-**3. Für deinen Benutzer installieren** (ohne sudo)
+**3. Install it for your user** (no sudo needed)
 
 ```bash
 mkdir -p ~/.local/bin ~/.local/share/applications
@@ -214,8 +225,8 @@ cp dist/Pruefsummen-Checker ~/.local/bin/pruefsummen-checker
 cat > ~/.local/share/applications/pruefsummen-checker.desktop <<EOF
 [Desktop Entry]
 Type=Application
-Name=Prüfsummen-Checker
-Comment=Prüfsummen von Dateien prüfen (MD5, SHA-1, SHA-256)
+Name=EasyChecksum
+Comment=Verify file checksums (MD5, SHA-1, SHA-256)
 Exec=$HOME/.local/bin/pruefsummen-checker %f
 Icon=security-high
 Terminal=false
@@ -223,18 +234,18 @@ Categories=Utility;
 EOF
 ```
 
-Danach findest du den Prüfsummen-Checker im Anwendungsmenü. Im Terminal startest du ihn mit `pruefsummen-checker`, sofern `~/.local/bin` in deinem `PATH` liegt.
+The app now shows up in your application menu. In the terminal you start it with `pruefsummen-checker`, as long as `~/.local/bin` is in your `PATH`.
 
-**Deinstallieren:**
+**Uninstall:**
 
 ```bash
 rm ~/.local/bin/pruefsummen-checker ~/.local/share/applications/pruefsummen-checker.desktop
 ```
 
-> **Weitergeben an andere Linux-Systeme:** Die gebaute Datei läuft nur auf Systemen, deren glibc mindestens so neu ist wie die des Build-Rechners.
-> Ein Build auf Arch oder CachyOS läuft deshalb oft nicht auf älteren Distributionen wie Ubuntu LTS. Baue in dem Fall auf dem ältesten System, das du unterstützen willst.
+> **Sharing with other Linux systems:** The built file only runs on systems whose glibc is at least as new as the one on the build machine.
+> A build on Arch or CachyOS therefore often won't run on older distributions such as Ubuntu LTS. In that case, build on the oldest system you want to support.
 
-### Aufräumen nach dem Bauen
+### Cleaning up after building
 
 ```bash
 deactivate
@@ -243,32 +254,32 @@ rm -rf build dist dmg icon.iconset *.spec
 
 ---
 
-## Fehlerbehebung
+## Troubleshooting
 
-**`ModuleNotFoundError: No module named 'PySide6'` beim Start aus dem Quellcode**
-Die venv ist nicht aktiv. Aktiviere sie mit `source venv/bin/activate` und starte das Programm neu.
+**`ModuleNotFoundError: No module named 'PySide6'` when running from source**
+The venv is not active. Activate it with `source venv/bin/activate` and start the app again.
 
-**`ModuleNotFoundError: No module named 'PySide6'` in der gebauten App**
-PyInstaller hat ein Python ohne PySide6 verwendet. Baue in der aktiven venv neu, mit `python -m PyInstaller … --clean` statt `pyinstaller`.
+**`ModuleNotFoundError: No module named 'PySide6'` in the built app**
+PyInstaller used a Python without PySide6. Rebuild with the venv active, using `python -m PyInstaller … --clean` instead of `pyinstaller`.
 
 **`pip: command not found` (macOS)**
-Verwende `python3 -m pip` statt `pip`.
+Use `python3 -m pip` instead of `pip`.
 
 **`Could not load the Qt platform plugin "xcb"` (Linux)**
-Eine Systembibliothek fehlt. Installiere sie und starte das Programm neu (eine schon gebaute App baust du danach neu):
+A system library is missing. Install it and start the app again (rebuild the app if you already built it):
 
-| Distribution | Befehl |
+| Distribution | Command |
 |---|---|
 | Arch / CachyOS | `sudo pacman -S xcb-util-cursor` |
 | Debian / Ubuntu | `sudo apt install libxcb-cursor0` |
 | Fedora | `sudo dnf install xcb-util-cursor` |
 
-**`Killed: 9` beim Start der App (macOS)**
-Die Signatur der App ist ungültig, meist weil die App nach dem Bauen verändert wurde. Signiere sie neu:
+**`Killed: 9` when starting the app (macOS)**
+The app's signature is invalid, usually because the app was modified after it was built. Re-sign it:
 
 ```bash
 codesign --force --deep --sign - dist/Pruefsummen-Checker.app
 ```
 
-**„App ist beschädigt“ oder „kann nicht geöffnet werden“ (macOS)**
-Das ist Gatekeeper, siehe den Hinweis im Abschnitt [macOS](#macos-app-und-dmg).
+**"App is damaged" or "cannot be opened" (macOS)**
+That's Gatekeeper. See the note in the [macOS](#macos-app-and-dmg) section.
