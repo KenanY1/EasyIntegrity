@@ -7,8 +7,6 @@ It compares the file's checksum with the one published on the download page. **M
 
 ✅ Green check mark: the file is fine. ❌ Red cross: the checksum does not match.
 
-![Screenshot](screenshot.png)
-
 **Features**
 
 - Drag & drop files into the window or pick them with a file dialog
