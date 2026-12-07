@@ -38,7 +38,7 @@ and verifies **GPG signatures**, so you can also confirm who published the file.
 Ready-to-use versions are available on the **[Releases page](https://github.com/KenanY1/EasyIntegrity/releases/latest)**.
 You don't need Python, just download and start. Only the signature tab needs [GnuPG](#installing-gnupg) to be installed.
 
-> **Currently only for macOS.** Ready-made Linux versions are planned for a future release.
+> **Currently only for macOS.** Ready-made Linux and Windows versions are planned for a future release.
 > Until then, Linux users can [build the app themselves](#linux-executable-with-a-menu-entry) or run it [from source](#quick-start-from-source).
 
 | System | File |
