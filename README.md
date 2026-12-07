@@ -40,14 +40,18 @@ You don't need Python, just download and start. Only the signature tab needs [Gn
 
 | System | File |
 |---|---|
-| macOS (Apple Silicon, M1 and newer) | `EasyIntegrity-macos-arm64.dmg` |
+| macOS with Apple Silicon (M1, M2, M3 …) | `EasyIntegrity-macos-arm64.dmg` |
+| macOS with Intel processor | `EasyIntegrity-macos-x86_64.dmg` |
 | Linux (x86_64) | `EasyIntegrity-linux-x86_64.AppImage` |
 
 Each file comes with a `.sha256` file containing its checksum.
 
 ### macOS
 
-1. Download `EasyIntegrity-macos-arm64.dmg` and open it with a double-click.
+Not sure which Mac you have? Click the Apple menu → **About This Mac**. If it says **Chip: Apple M…**, take `arm64`.
+If it says **Processor: … Intel …**, take `x86_64`.
+
+1. Download the matching `.dmg` and open it with a double-click.
 2. Drag **EasyIntegrity** onto **Applications**.
 3. Start EasyIntegrity from your Applications folder.
 
@@ -80,13 +84,14 @@ If it doesn't start because FUSE is missing, run it with `./EasyIntegrity-linux-
 Compare the checksum of the downloaded file with the one in the matching `.sha256` file:
 
 ```bash
-shasum -a 256 EasyIntegrity-macos-arm64.dmg        # macOS
+shasum -a 256 EasyIntegrity-macos-arm64.dmg        # macOS (Apple Silicon)
+shasum -a 256 EasyIntegrity-macos-x86_64.dmg       # macOS (Intel)
 sha256sum EasyIntegrity-linux-x86_64.AppImage      # Linux
 ```
 
 Once EasyIntegrity is installed, you can of course use it to check future versions yourself.
 
-> **Intel Mac or ARM Linux?** There are no ready-made versions for these yet. Run EasyIntegrity [from source](#quick-start-from-source)
+> **ARM Linux (e.g. Raspberry Pi)?** There is no ready-made version for it yet. Run EasyIntegrity [from source](#quick-start-from-source)
 > or [build it yourself](#building-your-own-app).
 
 ---
@@ -253,6 +258,11 @@ python -m PyInstaller --noconfirm --clean --windowed \
 ```
 
 The result is `dist/EasyIntegrity.app`, with the app icon from `icon.icns`.
+
+By default, the app is built for the processor of the Mac you build on.
+To build for the other type, add `--target-arch arm64` (Apple Silicon) or `--target-arch x86_64` (Intel) to the command.
+This only works with the Python from [python.org](https://www.python.org/downloads/macos/), because it contains both architectures.
+Build into separate folders (e.g. `--distpath dist-arm64`) so the two versions don't overwrite each other, and name the `.dmg` files `EasyIntegrity-macos-arm64.dmg` and `EasyIntegrity-macos-x86_64.dmg`.
 
 **2. Test it**
 
